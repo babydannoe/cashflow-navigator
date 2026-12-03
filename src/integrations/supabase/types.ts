@@ -25,6 +25,7 @@ export type Database = {
           tabel: string | null
           tijdstip: string | null
         }
+        ComputedFields: never
         Insert: {
           actie?: string | null
           gebruiker?: string | null
@@ -58,6 +59,7 @@ export type Database = {
           naam: string | null
           rekening_type: string
         }
+        ComputedFields: never
         Insert: {
           bv_id: string
           gereserveerd_voor?: string | null
@@ -100,6 +102,7 @@ export type Database = {
           omschrijving: string | null
           tegenpartij: string | null
         }
+        ComputedFields: never
         Insert: {
           bank_account_id?: string | null
           bedrag?: number | null
@@ -150,6 +153,7 @@ export type Database = {
           te_vorderen: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bv_id: string
           created_at?: string
@@ -191,6 +195,7 @@ export type Database = {
           niveau: string | null
           prioriteit: number | null
         }
+        ComputedFields: never
         Insert: {
           actief?: boolean | null
           bedrag?: number | null
@@ -230,6 +235,7 @@ export type Database = {
           kleur: string | null
           naam: string
         }
+        ComputedFields: never
         Insert: {
           actief?: boolean | null
           drempel_bedrag?: number | null
@@ -268,6 +274,7 @@ export type Database = {
           type: string | null
           week: string | null
         }
+        ComputedFields: never
         Insert: {
           bedrag?: number | null
           betaal_rekening_handmatig?: boolean
@@ -330,6 +337,7 @@ export type Database = {
           naam: string
           type: string | null
         }
+        ComputedFields: never
         Insert: {
           iban?: string | null
           id?: string
@@ -353,6 +361,7 @@ export type Database = {
           id: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           aandeelhouder?: string | null
           bedrag?: number | null
@@ -392,6 +401,7 @@ export type Database = {
           refresh_token: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           available_divisions?: Json | null
@@ -433,6 +443,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           content?: string
           id: string
@@ -461,6 +472,7 @@ export type Database = {
           reserve_dekking: number | null
           week: string | null
         }
+        ComputedFields: never
         Insert: {
           bv_id: string
           closing_balance?: number | null
@@ -517,6 +529,7 @@ export type Database = {
           type: string | null
           vervaldatum: string | null
         }
+        ComputedFields: never
         Insert: {
           aangemaakt_in_exact?: string | null
           bedrag: number
@@ -588,6 +601,7 @@ export type Database = {
           rente: number | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           betaaldatum?: string | null
           hoofdsom?: number | null
@@ -625,6 +639,7 @@ export type Database = {
           rente_percentage: number | null
           startdatum: string | null
         }
+        ComputedFields: never
         Insert: {
           aflossingsfrequentie?: string | null
           bv_id: string
@@ -668,6 +683,7 @@ export type Database = {
           status: string | null
           verwachte_week: string | null
         }
+        ComputedFields: never
         Insert: {
           aangemaakt_door?: string | null
           aangemaakt_op?: string | null
@@ -711,6 +727,7 @@ export type Database = {
           naam_begunstigde: string | null
           payment_run_id: string
         }
+        ComputedFields: never
         Insert: {
           bedrag: number
           iban_begunstigde?: string | null
@@ -755,6 +772,7 @@ export type Database = {
           totaal_bedrag: number | null
           uitgevoerd_op: string | null
         }
+        ComputedFields: never
         Insert: {
           aangemaakt_op?: string | null
           aantal_facturen?: number | null
@@ -800,6 +818,7 @@ export type Database = {
           startdatum: string | null
           verwachte_betaaldag: number | null
         }
+        ComputedFields: never
         Insert: {
           actief?: boolean | null
           bedrag?: number | null
@@ -852,6 +871,7 @@ export type Database = {
           id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           full_name?: string | null
@@ -876,6 +896,7 @@ export type Database = {
           te_vorderen_btw: number | null
           verschuldigd_btw: number | null
         }
+        ComputedFields: never
         Insert: {
           bv_id: string
           id?: string
