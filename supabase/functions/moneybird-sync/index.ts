@@ -106,18 +106,32 @@ Deno.serve(async (req) => {
     if (!MB) return json({ error: "MONEYBIRD_TOKEN ontbreekt" }, 500);
     const admin = bv.moneybird_administration_id;
     if (!admin) return json({ error: "Geen Moneybird-administratie-ID ingesteld" }, 400);
-    const start = bv.moneybird_startdatum ? new Date(bv.moneybird_startdatum) : new Date();
+    const today = new Date();
+    const startRaw = bv.moneybird_startdatum ? new Date(bv.moneybird_startdatum) : new Date();
+    const start = Number.isNaN(startRaw.getTime()) ? new Date() : startRaw;
     const includeOlder = body.include_older === true;
 
-    // Facturen ophalen
+    // Moneybird staat maximaal 10 jaar per periode toe
+    const MAX_PERIOD_MS = 10 * 365 * 864e5;
+    const periodEnd = new Date(today.getTime() + 365 * 864e5);
+    const period = (from: Date) => {
+      const earliest = new Date(periodEnd.getTime() - MAX_PERIOD_MS);
+      const safe = from.getTime() < earliest.getTime() ? earliest : from;
+      return `period:${ymd(safe)}..${ymd(periodEnd)}`;
+    };
+    const twoYearsAgo = new Date(today.getFullYear() - 2, today.getMonth(), today.getDate());
+
+    // Facturen ophalen: vanaf startdatum tot over een jaar, incl. betaalde
     const invoices = await mbAll(`${admin}/sales_invoices.json`, MB, {
-      filter: `state:open|late|paid,period:${ymd(start)}..${ymd(new Date(Date.now() + 365 * 864e5))}`,
+      filter: `state:open|late|paid,${period(start)}`,
     });
     if (includeOlder) {
+      // Ook oudere open/late facturen, over de laatste twee jaar
       const older = await mbAll(`${admin}/sales_invoices.json`, MB, {
-        filter: `state:open|late,period:20000101..${ymd(new Date(start.getTime() - 864e5))}`,
+        filter: `state:open|late,${period(twoYearsAgo)}`,
       });
-      invoices.push(...older);
+      const seen = new Set(invoices.map((i: any) => String(i.id)));
+      invoices.push(...older.filter((i: any) => !seen.has(String(i.id))));
     }
 
     // Ledger accounts & tax rates → mappings (alleen Moneybird-namen, exact_id blijft staan)
