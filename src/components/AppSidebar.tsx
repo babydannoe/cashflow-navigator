@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   LayoutDashboard, TrendingUp, Building2, Target, FileCheck,
-  CreditCard, RefreshCw, Shield, Calculator, Banknote, Settings, ChevronDown, Sun, Moon, CalendarCheck, LogOut, Inbox
+  CreditCard, RefreshCw, Shield, Calculator, Banknote, Settings, ChevronDown, Sun, Moon, CalendarCheck, LogOut, Inbox, ArrowLeftRight
 } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { useAuth } from '@/hooks/useAuth';
@@ -27,6 +27,7 @@ const navItems = [
   { title: 'MT Pipeline', url: '/mt-pipeline', icon: Target },
   { title: 'Facturen & Goedkeuringen', url: '/facturen', icon: FileCheck },
   { title: 'Exact Import', url: '/exact-import', icon: Inbox, hasBadge: true },
+  { title: 'Moneybird → Exact', url: '/moneybird-exact', icon: ArrowLeftRight },
   { title: 'Betalingsronden', url: '/betalingsronden', icon: CreditCard },
   { title: 'Recurring Kosten', url: '/recurring', icon: RefreshCw },
   { title: 'Buffers & Liquiditeit', url: '/buffers', icon: Shield },

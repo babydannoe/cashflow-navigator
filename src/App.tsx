@@ -20,6 +20,7 @@ import BTWBelasting from "./pages/BTWBelasting";
 import LeningenDividend from "./pages/LeningenDividend";
 import FinanceMeeting from "./pages/FinanceMeeting";
 import PlaceholderPage from "./pages/PlaceholderPage";
+import MoneybirdExact from "./pages/MoneybirdExact";
 import Instellingen from "./pages/Instellingen";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
@@ -59,6 +60,7 @@ function ProtectedRoutes() {
           <Route path="/btw" element={<BTWBelasting />} />
           <Route path="/leningen" element={<LeningenDividend />} />
           <Route path="/mfa-setup" element={<MFASetup />} />
+          <Route path="/moneybird-exact" element={<MoneybirdExact />} />
           <Route path="/instellingen" element={<Instellingen />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

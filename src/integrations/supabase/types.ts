@@ -233,6 +233,9 @@ export type Database = {
           exact_division_code: number | null
           id: string
           kleur: string | null
+          moneybird_administration_id: string | null
+          moneybird_exact_journal: string | null
+          moneybird_startdatum: string | null
           naam: string
         }
         ComputedFields: never
@@ -242,6 +245,9 @@ export type Database = {
           exact_division_code?: number | null
           id?: string
           kleur?: string | null
+          moneybird_administration_id?: string | null
+          moneybird_exact_journal?: string | null
+          moneybird_startdatum?: string | null
           naam: string
         }
         Update: {
@@ -250,6 +256,9 @@ export type Database = {
           exact_division_code?: number | null
           id?: string
           kleur?: string | null
+          moneybird_administration_id?: string | null
+          moneybird_exact_journal?: string | null
+          moneybird_startdatum?: string | null
           naam?: string
         }
         Relationships: []
@@ -663,6 +672,126 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "loans_bv_id_fkey"
+            columns: ["bv_id"]
+            isOneToOne: false
+            referencedRelation: "bv"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      moneybird_invoices: {
+        Row: {
+          bv_id: string
+          contact_id: string | null
+          contact_kvk: string | null
+          contact_naam: string | null
+          exact_entry_id: string | null
+          exact_entry_number: string | null
+          factuurdatum: string | null
+          factuurnummer: string | null
+          foutmelding: string | null
+          geboekt_op: string | null
+          id: string
+          laatste_sync: string | null
+          moneybird_id: string
+          moneybird_state: string | null
+          prijzen_incl_btw: boolean
+          regels: NonNullable<Json>
+          status: string
+          totaal_btw: number | null
+          totaal_excl: number | null
+          totaal_incl: number | null
+          vervaldatum: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bv_id: string
+          contact_id?: string | null
+          contact_kvk?: string | null
+          contact_naam?: string | null
+          exact_entry_id?: string | null
+          exact_entry_number?: string | null
+          factuurdatum?: string | null
+          factuurnummer?: string | null
+          foutmelding?: string | null
+          geboekt_op?: string | null
+          id?: string
+          laatste_sync?: string | null
+          moneybird_id: string
+          moneybird_state?: string | null
+          prijzen_incl_btw?: boolean
+          regels?: NonNullable<Json>
+          status?: string
+          totaal_btw?: number | null
+          totaal_excl?: number | null
+          totaal_incl?: number | null
+          vervaldatum?: string | null
+        }
+        Update: {
+          bv_id?: string
+          contact_id?: string | null
+          contact_kvk?: string | null
+          contact_naam?: string | null
+          exact_entry_id?: string | null
+          exact_entry_number?: string | null
+          factuurdatum?: string | null
+          factuurnummer?: string | null
+          foutmelding?: string | null
+          geboekt_op?: string | null
+          id?: string
+          laatste_sync?: string | null
+          moneybird_id?: string
+          moneybird_state?: string | null
+          prijzen_incl_btw?: boolean
+          regels?: NonNullable<Json>
+          status?: string
+          totaal_btw?: number | null
+          totaal_excl?: number | null
+          totaal_incl?: number | null
+          vervaldatum?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moneybird_invoices_bv_id_fkey"
+            columns: ["bv_id"]
+            isOneToOne: false
+            referencedRelation: "bv"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      moneybird_mappings: {
+        Row: {
+          bv_id: string
+          exact_id: string | null
+          exact_naam: string | null
+          id: string
+          moneybird_id: string
+          moneybird_naam: string | null
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          bv_id: string
+          exact_id?: string | null
+          exact_naam?: string | null
+          id?: string
+          moneybird_id: string
+          moneybird_naam?: string | null
+          type: string
+        }
+        Update: {
+          bv_id?: string
+          exact_id?: string | null
+          exact_naam?: string | null
+          id?: string
+          moneybird_id?: string
+          moneybird_naam?: string | null
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moneybird_mappings_bv_id_fkey"
             columns: ["bv_id"]
             isOneToOne: false
             referencedRelation: "bv"

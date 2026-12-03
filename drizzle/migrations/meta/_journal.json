@@ -15,6 +15,13 @@
       "when": 1792070825456,
       "tag": "0001_btw_reserve_autolink",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796303528764,
+      "tag": "0002_moneybird_koppeling",
+      "breakpoints": true
     }
   ]
 }
