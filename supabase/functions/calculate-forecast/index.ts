@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { weeklyRecurringWeeks } from "./weekly-recurring.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -212,6 +213,11 @@ Deno.serve(async (req) => {
     const betaaldeRecurring = new Set(
       (betaaldRecurringItems || []).map((ci: any) => `${ci.ref_id}__${ci.week}`)
     );
+    const existingRecurringWeeks = new Set<string>(
+      cashflowItems
+        .filter((ci: any) => ci.ref_type === "recurring_rule")
+        .map((ci: any) => `${ci.ref_id}__${ci.week}`)
+    );
     // Ook per maand-bucket: een maandelijkse rule die in een eerdere week van
     // dezelfde maand is afgevinkt mag niet opnieuw verschijnen in de huidige week.
     const betaaldeRecurringMaand = new Set(
@@ -244,24 +250,10 @@ Deno.serve(async (req) => {
       });
 
       if (rule.frequentie === "wekelijks") {
-        // Achterstallige, onbetaalde weken (vanaf cutoff) in de huidige week tonen
-        const past = new Date(OVERDUE_CUTOFF);
-        past.setDate(past.getDate() + ((8 - (past.getDay() || 7)) % 7)); // eerste maandag
-        while (past < firstBucketDate) {
-          const wk = toLocalDate(past);
-          if (!(ruleStart && past < ruleStart) && !(ruleEnd && past > ruleEnd) && !betaaldeRecurring.has(`${rule.id}__${wk}`)) {
-            const item = makeItem(weekBuckets[0].weekDate);
-            if (!betaaldeRecurring.has(`${rule.id}__${weekBuckets[0].weekDate}`)) cashflowItems.push({ ...item, achterstallig_week: wk });
-          }
-          past.setDate(past.getDate() + 7);
-        }
-        for (const bucket of weekBuckets) {
-          const bucketDate = new Date(bucket.weekDate);
-          if (ruleStart && bucketDate < ruleStart) continue;
-          if (ruleEnd && bucketDate > ruleEnd) continue;
-          const key = `${rule.id}__${bucket.weekDate}`;
-          if (betaaldeRecurring.has(key)) continue;
-          cashflowItems.push(makeItem(bucket.weekDate));
+        for (const weekDate of weeklyRecurringWeeks(
+          rule.id, weekBuckets, ruleStart, ruleEnd, betaaldeRecurring, existingRecurringWeeks,
+        )) {
+          cashflowItems.push(makeItem(weekDate));
         }
       } else if (rule.frequentie === "maandelijks") {
         // Loop through each calendar month in the horizon
